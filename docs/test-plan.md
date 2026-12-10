@@ -49,7 +49,7 @@ I will test risks 1–9: category filter accuracy, price range ends, the cancel(
 
 | ID | Scenario | Steps | Expected result | Source | UI or API | Automate? |
 | --- | --- | --- | --- | --- | --- | --- |
-| S1 | Ticking only the Pliers subcategory shows only products that are pliers(Positive) | Open the shop; tick only Pliers under Hand Tools | Every product shown is pliers | Assumption 4 | UI | Yes |
+| S1 | Ticking only the Pliers subcategory shows only products in that subcategory (Positive) | Open the shop; tick only Pliers under Hand Tools | Every product shown is in the Pliers subcategory, and none is left out | Assumption 4 | UI | Yes |
 | S2 | Search finds a product with the search word inside a longer name(Positive) | Search "hammer" | Sledgehammer is in the results | Product owner's answers: search matches anywhere in the name | UI | No |
 | S3 | Search shows every product whose name contains the search word(Positive) | Call `GET /products` (all pages) and every search result has 'hammer' in its name  call `GET /products/search?q=hammer` | Every name from the full list is in the search results | Product owner's answers: search matches anywhere in the name | API | Yes |
 | S4 | Price range includes a product just inside the top end (boundary) | Set the price range 1–15 | Combination Pliers ($14.15) is shown | Brief: products within the selected range | UI | Yes |
@@ -88,7 +88,7 @@ I will test risks 1–9: category filter accuracy, price range ends, the cancel(
 
 **Hold** if any of these fail:
 
-- The Pliers subcategory shows products that aren't pliers (S1)
+- The Pliers subcategory shows products from another category, or leaves one out (S1)
 - A search leaves out a product whose name contains the search word, e.g. Sledgehammer (S2, S3)
 - The price range shows or leaves out products wrongly near its ends (S4, S5, S6)
 - Sorting puts products in the wrong order (S12, S13)
