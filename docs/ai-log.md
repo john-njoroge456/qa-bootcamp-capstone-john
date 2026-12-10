@@ -142,3 +142,11 @@ checking that search results contain no extra products, not only that none are m
 **One thing it got wrong:** 
 
 it said my release criteria conflict. They don't: "ship" is when everything passes, "ship with known risks" is when only the listed scenarios fail.
+
+## getAllPages helper (Day 19)
+
+**What I used AI for:** planning a reusable helper, getAllPages in helpers/api.ts, that collects every item from a paged API list up to last_page, so S1, S3, S6 and S12 don't each repeat the page loop.
+
+**What I did myself:** typed the code, checked that it keeps products in page order (S12 needs this to check order across pages), and replaced the page loop in S1 with it.
+
+**How I checked it:** S1 still passed after switching to the helper, and S3 ran with it and found Sledgehammer missing.
