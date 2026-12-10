@@ -150,3 +150,11 @@ it said my release criteria conflict. They don't: "ship" is when everything pass
 **What I did myself:** typed the code, checked that it keeps products in page order (S12 needs this to check order across pages), and replaced the page loop in S1 with it.
 
 **How I checked it:** S1 still passed after switching to the helper, and S3 ran with it and found Sledgehammer missing.
+
+## Hand-run evidence in the test plan (Day 19)
+
+**What I used AI for:** how to record my hand-run results (S2 and S16) in docs/test-plan.md, and how to store the screenshots in the repo (docs/evidence) so they open as links from the results table on GitHub.
+
+**What I did myself:** ran S2 and S16 by hand on the site, took the screenshots, created the docs/evidence folder, renamed the screenshots, and wrote the result rows.
+
+**How I checked it:** opened docs/test-plan.md on GitHub and clicked each evidence link to confirm the screenshots open.
