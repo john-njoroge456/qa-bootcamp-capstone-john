@@ -69,6 +69,18 @@ I will test risks 1–9: category filter accuracy, price range ends, the cancel(
 | S18 | Price range leaves out a product just below the bottom end (boundary) | Set the price range 10–15 | Slip Joint Pliers ($9.17) is not shown; Pliers ($12.01) is shown | Brief: products within the selected range | UI | No |
 
 
+### Results (10 Dec)
+
+| ID | How run | Result | What I saw | Evidence |
+| --- | --- | --- | --- | --- |
+| S1 | Automated (UI) | Pass | Ticking Pliers shows the 5 products whose category is Pliers, including Bolt Cutters | tests/s1-pliers-subcategory.spec.ts |
+| S2 | By hand (UI) | Fail | Searching "hammer" shows 6 products; Sledgehammer is not among them | [Screenshot: Site search for hammer results](evidence/s2-site-search-hammer.png) |
+| S3 | Automated (API) | Fail (known defect) | Search for "hammer" returns 6 products; Sledgehammer is missing | tests/s3-search-full-list.spec.ts |
+| S6 | Automated (API) | Pass | Range 1 to Combination Pliers' exact price includes it | tests/s6-price-range-end.spec.ts |
+| S11 | Automated (UI) | Pass | "biscuits" shows no products and the message "There are no products found." | tests/s11-search-no-results.spec.ts |
+| S12 | Automated (API) | Pass | Prices go up across every page | tests/s12-sort-price-low-high.spec.ts |
+| S16 | By hand (UI) | Pass | "saw", "Saw" and "SAW" each show the same 2 products: Wood Saw and Circular Saw | [saw](evidence/s16-search-saw-lowercase.png), [Saw](evidence/s16-search-saw-capitalised.png), [SAW](evidence/s16-search-saw-uppercase.png) |
+
 ## 6. Test data and environment
 
 **Data I need:**
