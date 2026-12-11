@@ -15,5 +15,5 @@
   - Screenshot: [Site search for hammer results](evidence/s2-site-search-hammer.png)
   - Test failure output (expected 7 products with "hammer" in the name, received 6; Sledgehammer missing): [S3 failure output](evidence/s3-search-test-failing-sledgehammer-missing.png)
   - Automated test: `tests/s3-search-full-list.spec.ts`. It compares the search results with every product in the full list whose name contains "hammer". It fails with Sledgehammer missing, and is marked `test.fail()` as a known defect
-  - CI run: https://github.com/john-njoroge456/qa-bootcamp-capstone-john/actions/runs/48552150676
+  - CI run: https://github.com/john-njoroge456/qa-bootcamp-capstone-john/actions/runs/48732997485
 - **Severity:** high. A shopper searching for a hammer is not shown a hammer the shop sells, and nothing tells them it's missing, so they may think it isn't sold

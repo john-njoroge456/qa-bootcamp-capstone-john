@@ -2,7 +2,7 @@
 
 **Recommendation: Hold.** One of my release criteria has failed: search leaves out a product whose name contains the search word. This means that shoppers can search for something the shop sells and not see it, and nothing tells them it's missing.
 
-Tested on 10 Dec 2026 against the live Toolshop site and API, standing in for release 2.4. Latest green CI run: https://github.com/john-njoroge456/qa-bootcamp-capstone-john/actions/runs/48552150676
+Tested on 10 Dec 2026 against the live Toolshop site and API, standing in for release 2.4. Latest green CI run: https://github.com/john-njoroge456/qa-bootcamp-capstone-john/actions/runs/48732997485
 
 ## Release criteria check
 
