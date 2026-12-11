@@ -17,6 +17,8 @@ Review my test plan for gaps. For each gap you find, give:
 
 Use a table. Do not rewrite my plan.
 
+<details>
+<summary>The test plan I pasted with the prompt (as it was on Day 18; click to open)</summary>
 
 # Test plan: Toolshop release 2.4, product search, filter and sort
 
@@ -123,6 +125,8 @@ I will test risks 1–9: category filter accuracy, price range ends, the cancel(
 
 I tested the live site, not release 2.4 itself, so these results apply only if the release works the same way.
 
+</details>
+
 **Why I asked that way:**
 
  I gave the brief and my plan, asked for gaps in a table, and gave no hints, so the review was the AI's own.
@@ -158,3 +162,11 @@ it said my release criteria conflict. They don't: "ship" is when everything pass
 **What I did myself:** ran S2 and S16 by hand on the site, took the screenshots, created the docs/evidence folder, renamed the screenshots, and wrote the result rows.
 
 **How I checked it:** opened docs/test-plan.md on GitHub and clicked each evidence link to confirm the screenshots open.
+
+## Finish and tidy, release recommendation and handover prep (Day 20)
+
+**What I used AI for:** checking my test plan against what I built (marking automated, by-hand and skipped scenarios), re-rating risk 1 after S1 passed, a first draft of the README and the release recommendation, adding the S3 failure output as evidence, and planning my handover.
+
+**What I did myself:** chose the recommendation (Hold) from my own release criteria, decided the reasons and wording, edited the drafts, and checked every claim links to evidence.
+
+**How I checked it:** compared each release criterion with my test results, and opened the README, test plan, recommendation and defect report in VS Code's preview to check the layout and links.

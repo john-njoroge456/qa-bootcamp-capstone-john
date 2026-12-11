@@ -2,10 +2,10 @@ import { test, expect } from '@playwright/test';
 import { getAllPages } from '../helpers/api';
 
 test('S3: search returns every product whose name contains the search word', async ({ request }) => {
-    // Known defect: searching "hammer" does not return Sledgehammer, although its name contains the word.
-    // Goes against the product owner's answer that search matches anywhere in the name. See docs/defects.md.
+  // Known defect: searching "hammer" does not return Sledgehammer, although its name contains the word.
+  // Goes against the product owner's answer that search matches anywhere in the name. See docs/defects.md.
   test.fail();
-    const searchWord = 'hammer';
+  const searchWord = 'hammer';
 
   // Expected: every product whose name contains the word, capitals ignored (product owner's answers)
   const allProducts = await getAllPages(request, '/products');

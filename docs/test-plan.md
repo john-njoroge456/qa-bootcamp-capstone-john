@@ -8,7 +8,7 @@ I will test risks 1–9: category filter accuracy, price range ends, the cancel(
 
 | Excluded | Reason |
 | --- | --- |
-| Risk 10: after filtering by price range without choosing a sort, the results are not sorted by name or by price | Low impact, since the shopper can pick a sort, and the expected order is unknown until the product owner answers my question on the default order |
+| Risk 10: after setting by price range without choosing a sort, the results are not sorted by name or by price | Low impact, since the shopper can pick a sort, and the expected order is unknown until the product owner answers my question on the default order |
 | Risk 11: results take too long to appear | The product owner gave a target of about 2 seconds under normal conditions, but speed on a shared live site varies with other users, so a timing check would not be reliable  |
 
 ## 3. Assumptions
@@ -29,20 +29,21 @@ I will test risks 1–9: category filter accuracy, price range ends, the cancel(
 | 13 | When two products have the same price, which comes first? | Either order is acceptable. Products with the same price may appear in any order |
 
 ## 4. Risks
-
 | **Rank** | **Risk** | **Likelihood** | **Impact** | **Why** | **A test idea** |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Category filter shows products from another category | High | High | Shopper sees wrong products and loses trust in the filter | Tick only Pliers; check every result is pliers |
-| 2 | A search leaves out a product whose name contains the search word, e.g. "hammer" does not show Sledgehammer | High | High | Shopper thinks the product isn't sold, without knowing | Search "hammer"; compare with every product whose name contains "hammer" in GET /products; check none is missing |
-| 3 | Price range shows or leaves out products wrongly near the ends (the slider on Toolshop uses whole numbers; prices include decimal points) | Medium | High | Shopper misses products they asked for, or sees ones they didn't, without knowing | Set the range 1–14; check Combination Pliers ($14.15) is left out, then set 1–15 and check it appears |
-| 4 | Clicking the X button beside the search box also resets the price range and removes the category filters, without warning | High | Medium | Shopper's filters vanish; they may not notice | Tick a category, set a price range and search; click the yellow X; check whether the category and price range stay |
-| 5 | Results show products with names like "TDO 3def2e96" and an image that doesn't match | High | Medium | Shopper can't tell what the product is, so won't buy it, and trusts the results less | Search or browse; check every result has a readable name and a matching image |
-| 6 | A search with fewer than 3 characters, e.g. "PL", returns nothing and gives the shopper no message | Medium | Medium | Shopper thinks a product isn't sold | Search "PL"; check whether pliers appear, or a message explains why not |
-| 7 | Sorting puts products in the wrong order | Low | High | Shopper can't find the cheapest or the item they want | Sort price low–high; check each price is not lower than the one before |
-| 8 | Selecting two categories silently drops items from one category | Low | High | Shopper misses products, without knowing | Tick Hammer and Hand Saw; check the count equals both counts added |
+| 1 | A search leaves out a product whose name contains the search word, e.g. "hammer" does not show Sledgehammer | High | High | Shopper thinks the product isn't sold, without knowing | Search "hammer"; compare with every product whose name contains "hammer" in GET /products; check none is missing |
+| 2 | Price range shows or leaves out products wrongly near the ends (the slider on Toolshop uses whole numbers; prices include decimal points) | Medium | High | Shopper misses products they asked for, or sees ones they didn't, without knowing | Set the range 1–14; check Combination Pliers ($14.15) is left out, then set 1–15 and check it appears |
+| 3 | Clicking the X button beside the search box also resets the price range and removes the category filters, without warning | High | Medium | Shopper's filters vanish; they may not notice | Tick a category, set a price range and search; click the cancel(X); check whether the category and price range stay |
+| 4 | Results show products with names like "TDO 3def2e96" and an image that doesn't match | High | Medium | Shopper can't tell what the product is, so won't buy it, and trusts the results less | Search or browse; check every result has a readable name and a matching image |
+| 5 | A search with fewer than 3 characters, e.g. "PL", returns nothing and gives the shopper no message | Medium | Medium | Shopper thinks a product isn't sold | Search "PL"; check whether pliers appear, or a message explains why not |
+| 6 | Selecting two categories silently drops items from one category | Low | High | Shopper misses products, without knowing | Tick Hammer and Hand Saw; check the count equals both counts added |
+| 7 | Category filter shows products from another category | Low | High | Shopper sees wrong products and loses trust in the filter | Tick only Pliers; check every result is in the Pliers category and none is missing |
+| 8 | Sorting puts products in the wrong order | Low | High | Shopper can't find the cheapest or the item they want | Sort price low–high; check each price is not lower than the one before |
 | 9 | Results don't show what a shopper needs, e.g. price, image or stock | Low | High | Shopper won't buy a product with no price or image, so the sale is lost | Check every result shows a name, price, image and stock status |
-| 10 | After filtering by price range without choosing a sort, the results are not sorted by name or by price | High | Low | Harder to compare products, but the shopper can pick a sort to fix it | Filter 100–200 with no sort chosen; check whether the results follow any order |
+| 10 | After setting by price range without choosing a sort, the results are not sorted by name or by price | High | Low | Harder to compare products, but the shopper can pick a sort to fix it | set the price range 100–200 with no sort chosen; check whether the results follow any order |
 | 11 | Results take too long to appear | Low | Medium | Shopper gives up and leaves | Time a search to see how long it takes to return results |
+
+Re-rated on 10 Dec: the category filter risk (now rank 7) dropped from High to Low likelihood after S1 passed. The filter showed exactly the products recorded in the Pliers category. Bolt Cutters is recorded in Pliers, which is a question for the product owner, not a filter failure.
 
 
 ## 5. Scenarios
@@ -51,8 +52,8 @@ I will test risks 1–9: category filter accuracy, price range ends, the cancel(
 | --- | --- | --- | --- | --- | --- | --- |
 | S1 | Ticking only the Pliers subcategory shows only products in that subcategory (Positive) | Open the shop; tick only Pliers under Hand Tools | Every product shown is in the Pliers subcategory, and none is left out | Assumption 4 | UI | Yes |
 | S2 | Search finds a product with the search word inside a longer name(Positive) | Search "hammer" | Sledgehammer is in the results | Product owner's answers: search matches anywhere in the name | UI | No |
-| S3 | Search shows every product whose name contains the search word(Positive) | Call `GET /products` (all pages) and every search result has 'hammer' in its name  call `GET /products/search?q=hammer` | Every name from the full list is in the search results | Product owner's answers: search matches anywhere in the name | API | Yes |
-| S4 | Price range includes a product just inside the top end (boundary) | Set the price range 1–15 | Combination Pliers ($14.15) is shown | Brief: products within the selected range | UI | Yes |
+| S3 | Search shows every product whose name contains the search word(Positive) | Call `GET /products` (all pages) and list every name containing "hammer"; call `GET /products/search?q=hammer` (all pages) | Every name from the full list is in the search results | Product owner's answers: search matches anywhere in the name | API | Yes |
+| S4 | Price range includes a product just inside the top end (boundary) | Set the price range 1–15 | Combination Pliers ($14.15) is shown | Brief: products within the selected range | UI | No |
 | S5 | Price range leaves out a product just above the top end (boundary) | Set the price range 1–14 | Combination Pliers ($14.15) is not shown | Brief: products within the selected range | UI | No |
 | S6 | Price range includes a product priced exactly at the end | Call `GET /products?between=price,1,14.15` | Combination Pliers ($14.15) is in the results | Product owner's answers: both ends are included | API | Yes |
 | S7 | Clicking X keeps the category and price filters (positive) | Tick Hammer; set the price range 1–30; search "hammer"; click the cancel (X)  | Hammer stays ticked and the price range stays 1–30 | Assumption 7 | UI | No |
@@ -63,13 +64,13 @@ I will test risks 1–9: category filter accuracy, price range ends, the cancel(
 | S12 | Sort by price, low to high (positive) | Call `GET /products?sort=price,asc` | Each price is the same as or higher than the one before, including from the last product on one page to the first product on the next | Brief: shoppers sort by price | API | Yes |
 | S13 | Sort by name, A to Z (positive) | Choose Name (A–Z) in the Sort box | Each name comes after the one before, alphabetically, including from one page to the next | Brief: shoppers sort by name | UI | No |
 | S14 | Two categories show products from both (positive) | Tick Hammer and Hand Saw | Every Hammer product and every Hand Saw product is shown and no product appears twice | Assumption 3 | UI | No |
-| S15 | Each result shows what a shopper needs (positive) | Search "pliers" | Each result shows a name, price, image and stock status | Assumption 10 | UI | Yes |
+| S15 | Each result shows what a shopper needs (positive) | Search "pliers" | Each result shows a name, price, image and stock status | Assumption 10 | UI | No |
 | S16 | Search gives the same results whatever the letter case (positive) | Search "saw", then "Saw", then "SAW" | All three searches show the same products | Product owner's answers: capital letters don't matter | UI | No |
 | S17 | Search, category, price range and sort work together (positive) | Search "hammer"; tick Hammer; set the price range 1–30; choose Name (A–Z) | Every product has "hammer" in its name, is in the Hammer subcategory, costs $1–$30, and is listed A to Z | Product owner's answers: all filters apply together | UI | No |
 | S18 | Price range leaves out a product just below the bottom end (boundary) | Set the price range 10–15 | Slip Joint Pliers ($9.17) is not shown; Pliers ($12.01) is shown | Brief: products within the selected range | UI | No |
 
 
-### Results (10 Dec)
+### Results 
 
 | ID | How run | Result | What I saw | Evidence |
 | --- | --- | --- | --- | --- |
@@ -80,6 +81,17 @@ I will test risks 1–9: category filter accuracy, price range ends, the cancel(
 | S11 | Automated (UI) | Pass | "biscuits" shows no products and the message "There are no products found." | tests/s11-search-no-results.spec.ts |
 | S12 | Automated (API) | Pass | Prices go up across every page | tests/s12-sort-price-low-high.spec.ts |
 | S16 | By hand (UI) | Pass | "saw", "Saw" and "SAW" each show the same 2 products: Wood Saw and Circular Saw | [saw](evidence/s16-search-saw-lowercase.png), [Saw](evidence/s16-search-saw-capitalised.png), [SAW](evidence/s16-search-saw-uppercase.png) |
+| S4 | Skipped | Not run | Slider is hard to set to an exact value; S6 checks the same boundary through the API | — |
+| S5 | Skipped | Not run | Not reached in the time available | — |
+| S7 | Skipped | Not run | Not reached in the time available | — |
+| S8 | Skipped | Not run | Not reached in the time available | — |
+| S9 | Skipped | Not run | Not reached in the time available | — |
+| S10 | Skipped | Not run | Not reached in the time available | — |
+| S13 | Skipped | Not run | Not reached in the time available | — |
+| S14 | Skipped | Not run | Not reached in the time available | — |
+| S15 | Skipped | Not run | Rests on an assumption and its risk is low; left out of automation | — |
+| S17 | Skipped | Not run | Not reached in the time available | — |
+| S18 | Skipped | Not run | Not reached in the time available | — |
 
 ## 6. Test data and environment
 

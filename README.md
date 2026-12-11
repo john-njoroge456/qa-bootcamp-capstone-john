@@ -1,71 +1,47 @@
-# QA Bootcamp Week 2 Starter
+# Toolshop release 2.4: product search, filter and sort tests
 
-This is the starting point for Week 2 of the QA bootcamp. During the week you will use it to practise:
+Playwright tests (UI and API) for the search, filter and sort feature of the Toolshop practice site, https://practicesoftwaretesting.com, standing in for release 2.4.
 
-- TypeScript
-- Playwright (UI testing)
-- Postman (API testing)
-- The Toolshop REST API
+## How to run the tests
 
-There are no tests in this repo. You will write them during the week.
+You need Node.js (current LTS) and Git.
 
-## Prerequisites
+```bash
+npm ci
+npx playwright install chromium
+npm test
+```
 
-Install these before you start:
+The tests use the public site and API by default. To point them somewhere else, copy `.env.example` to `.env` and change `TOOLSHOP_URL` or `TOOLSHOP_API_URL`.
 
-- [Node.js](https://nodejs.org/) (the current LTS version)
-- [Git](https://git-scm.com/)
-- [VS Code](https://code.visualstudio.com/)
+## What the suite covers
 
-## Setup
+| Scenario | What it checks | Type |
+| --- | --- | --- |
+| S1 | Ticking only Pliers shows exactly the products in the Pliers category | UI |
+| S3 | Searching "hammer" returns every product whose name contains "hammer" | API |
+| S6 | A price range that ends exactly at a product's price includes that product | API |
+| S11 | A search with no match shows a "no products" message, not a blank page | UI |
+| S12 | Sorting by price, low to high, stays in order across all pages | API |
 
-Run these steps in order from a terminal.
+S2 and S16 were tested by hand. Results and evidence are in [docs/test-plan.md](docs/test-plan.md). No tests are unfinished.
 
-1. Clone the repo and open the folder:
+## What it doesn't cover
 
-   ```bash
-   git clone <repo-url>
-   cd qa-bootcamp-week2-starter
-   ```
+- The other scenarios in the test plan (S4, S5, S7 to S10, S13 to S15, S17, S18), which were not run
+- Speed (excluded in the test plan), mobile and accessibility (not decided for this release), and browsers other than Chrome
 
-2. Install the dependencies:
+## Known defects (expected failures)
 
-   ```bash
-   npm install
-   ```
+| Test | Defect | Marked |
+| --- | --- | --- |
+| S3 | Searching "hammer" leaves out Sledgehammer | `test.fail()`; details in [docs/defects.md](docs/defects.md) |
 
-3. Install the Chromium browser for Playwright:
+S3 shows as an expected failure, so the run still passes. If the defect is fixed, S3 will report it, and the `test.fail()` mark should be removed.
 
-   ```bash
-   npx playwright install chromium
-   ```
+## Project files
 
-4. Copy `.env.example` to `.env`:
-
-   ```bash
-   cp .env.example .env
-   ```
-
-   `.env` already contains the Toolshop website URL (`TOOLSHOP_URL`) and the Toolshop API URL (`TOOLSHOP_API_URL`). Only change them if your trainer gives you different URLs.
-
-5. Check that your setup works:
-
-   ```bash
-   npm run check
-   ```
-
-   This sends a GET request to the Toolshop API's `/products` endpoint (no login needed). If everything is set up correctly, it prints your Node version, the HTTP status (200), the number of products, and a last line that says `PASS`.
-
-> **Warning:** never commit `.env`. It is where your own settings and, later in the course, your secrets (keys, tokens, passwords) live. It is listed in `.gitignore` so Git ignores it. Do not remove it from there.
-
-## Folders
-
-| Folder     | What it is for |
-|------------|----------------|
-| `tests/`   | Your Playwright tests. It is empty for now; you will add tests during the week. |
-| `scripts/` | Helper scripts. `check.ts` checks your setup and is run by `npm run check`. |
-
-## Scripts
-
-- `npm run check`: checks your `.env` and that you can reach the Toolshop API.
-- `npm test`: runs the Playwright tests in `tests/`.
+- `tests/`: the tests, named by scenario ID
+- `pages/home-page.ts`: page object for the shop's home page
+- `helpers/api.ts`: helper that collects every page of an API list
+- `docs/`: test plan, defects, AI log and evidence
