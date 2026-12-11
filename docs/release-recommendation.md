@@ -38,7 +38,7 @@ Each scenario's result and evidence is in the results table in the [test plan](t
   - S12: sorting by price, low to high, stays in order across all pages ([test](../tests/s12-sort-price-low-high.spec.ts))
   - S11: a search with no match shows a clear message, not a blank page ([test](../tests/s11-search-no-results.spec.ts))
   - S16: "saw", "Saw" and "SAW" show the same products (run by hand; screenshots in the [test plan](test-plan.md))
-- **Open question for the product owner:** Bolt Cutters is recorded in the Pliers category, so it appears when Pliers is ticked. Is that intended? The filter follows the data correctly, so this is not a defect.
+- **Open question for the product owner:** Bolt Cutters is recorded in the Pliers category, so it appears when Pliers is ticked (S1 result in the [test plan](test-plan.md)). Is that intended? The filter follows the data correctly, so this is not a defect.
 
 ## What I didn't test
 
